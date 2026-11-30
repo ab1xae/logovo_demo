@@ -1,0 +1,549 @@
+/* ===== Палитра и шрифты: менять только здесь ===== */
+:root {
+  --color-bg: #f5f2ed;          /* тёплый «костяной», фон */
+  --color-surface: #ffffff;     /* карточки, поле поиска */
+  --color-text: #151515;        /* почти чёрный, основной текст */
+  --color-muted: #6b665f;       /* второстепенный текст */
+  --color-accent: #b3261e;      /* тлеющий уголь, фон кнопок */
+  --color-accent-hover: #951f18;
+  --color-accent-text: #b3261e; /* акцентный текст */
+  --color-on-accent: #ffffff;   /* текст на красной кнопке */
+  --color-success: #2f7a4b;     /* «Открыто сейчас» */
+  --color-border: #e2ddd5;
+
+  --font-heading: "Oswald", sans-serif;
+  --font-body: "Manrope", sans-serif;
+}
+
+/* ===== Основа ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px; /* чтобы шапка не закрывала заголовок секции */
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-bottom: 80px; /* место под нижнюю панель записи на телефоне */
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Видимая обводка при навигации с клавиатуры */
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.btn--small {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+/* Логотип — картинка клиента (img/logo.png), меняем только размер */
+.logo img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+/* На телефоне меню скрыто: запись есть в нижней панели */
+.nav {
+  display: none;
+}
+
+/* ===== 1. Первый экран ===== */
+.hero {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero__label {
+  display: block;
+  color: var(--color-accent-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin-bottom: 16px;
+}
+
+.hero__title {
+  font-size: 44px;
+  margin-bottom: 24px;
+}
+
+.hero__text {
+  color: var(--color-muted);
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.hero__rating {
+  color: var(--color-muted);
+  font-size: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ===== 2. Факты ===== */
+.facts {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.facts__inner {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.fact {
+  padding: 24px 0;
+}
+
+.fact b {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.fact span {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* ===== Секции ===== */
+.section {
+  padding: 72px 0;
+}
+
+/* Тёмная секция: переопределяем цвета только внутри неё,
+   все карточки и кнопки внутри перекрашиваются сами */
+.section--dark,
+.footer {
+  --color-bg: #151515;
+  --color-surface: #1f1f1f;
+  --color-text: #f5f2ed;
+  --color-muted: #a39d95;
+  --color-border: #2e2e2e;
+  --color-accent-text: #e5534b; /* на тёмном нужен красный посветлее */
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.section__title {
+  font-size: 32px;
+  margin-bottom: 24px;
+}
+
+.section__lead {
+  color: var(--color-muted);
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+
+/* ===== 3. Услуги ===== */
+/* Если таблица не влезет в узкий экран, прокручивается только она, а не страница */
+.prices-wrap {
+  overflow-x: auto;
+  margin-bottom: 32px;
+}
+
+.prices {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prices th,
+.prices td {
+  padding: 16px 0 16px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+  vertical-align: baseline;
+  font-weight: 400;
+}
+
+/* Первый столбец — название услуги, прижат влево */
+.prices th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.prices thead th {
+  padding-top: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.prices td {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.prices__name {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.prices__note {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* Условие подарков под прайсом, как на табличке в филиале */
+.prices__gift {
+  max-width: 520px;
+  margin-bottom: 32px;
+  padding-left: 16px;
+  border-left: 2px solid var(--color-accent-text);
+}
+
+/* ===== 4. Ритуал ===== */
+.steps {
+  list-style: none;
+  display: grid;
+  gap: 32px;
+  counter-reset: step;
+}
+
+.step {
+  counter-increment: step;
+  padding-left: 56px;
+  position: relative;
+}
+
+/* Номер 01, 02... слева от шага */
+.step::before {
+  content: "0" counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  color: var(--color-accent-text);
+  line-height: 1;
+}
+
+.step h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.step p {
+  color: var(--color-muted);
+}
+
+/* ===== 5. Филиалы ===== */
+.search {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.search__label {
+  display: block;
+  color: var(--color-muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.search__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.search__input:focus {
+  border-color: var(--color-accent-text);
+  outline: none;
+}
+
+.branches {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.branches__empty {
+  color: var(--color-muted);
+}
+
+.branch {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 24px;
+}
+
+.branch__address {
+  font-size: 22px;
+  margin: 8px 0 20px;
+}
+
+.branch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status--open {
+  color: var(--color-success);
+}
+
+.status--closed {
+  color: var(--color-muted);
+}
+
+/* ===== 6. Отзывы ===== */
+.reviews__score {
+  font-family: var(--font-heading);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent-text);
+  margin-bottom: 16px;
+}
+
+/* ===== 7. Вакансии ===== */
+.jobs {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.jobs li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.jobs li::before {
+  content: "— ";
+  color: var(--color-accent-text);
+}
+
+/* ===== Подвал ===== */
+.footer {
+  padding: 32px 0;
+  font-size: 14px;
+}
+
+.footer p {
+  color: var(--color-muted);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer__logo {
+  width: auto;
+  height: 64px;
+}
+
+/* ===== Нижняя панель записи (телефон) ===== */
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.sticky-cta .btn {
+  width: 100%;
+}
+
+/* ===== Планшет и ПК ===== */
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  .header__inner {
+    height: 80px;
+  }
+
+  .logo img {
+    height: 64px;
+  }
+
+  .sticky-cta {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    gap: 32px;
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+
+  .nav a:hover {
+    color: var(--color-text);
+  }
+
+  .hero {
+    padding: 160px 0;
+  }
+
+  .hero__title {
+    font-size: 80px;
+  }
+
+  .facts__inner {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .section__title {
+    font-size: 44px;
+  }
+
+  .prices th,
+  .prices td {
+    padding-left: 32px;
+  }
+
+  .prices td,
+  .prices__name {
+    font-size: 20px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .branches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+  }
+
+  .reviews__score {
+    font-size: 160px;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .branches {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Без плавной прокрутки для тех, кто отключил анимации */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

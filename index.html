@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Демо: убрать noindex, когда директор согласится -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>LOGOVO — сеть барбершопов в Астане</title>
+  <meta name="description" content="17 барбершопов LOGOVO по всей Астане. Мужские стрижки от 3000 ₸, у топ- и старших барберов маска, воск и массаж головы в подарок. Ежедневно 10:00–22:00.">
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo"><img src="img/logo.png" alt="LOGOVO" width="476" height="328"></a>
+      <nav class="nav">
+        <a href="#services">Услуги</a>
+        <a href="#ritual">Ритуал</a>
+        <a href="#branches">Филиалы</a>
+        <a href="#jobs">Работа</a>
+      </nav>
+      <a href="#branches" class="btn btn--small">Записаться</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Первый экран -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero__title">
+          <span class="hero__label">Барбершоп в Астане</span>
+          Добро пожаловать в&nbsp;логово
+        </h1>
+        <p class="hero__text">
+          17 филиалов по всему городу. Стрижка от&nbsp;3000&nbsp;₸.
+          У топ- и старших барберов маска, воск и массаж головы в подарок.
+        </p>
+        <div class="hero__actions">
+          <a href="#branches" class="btn">Записаться</a>
+          <a href="#services" class="btn btn--ghost">Услуги и цены</a>
+        </div>
+        <a class="hero__rating" href="#reviews">★ 4.9 на 2GIS · тысячи отзывов</a>
+      </div>
+    </section>
+
+    <!-- 2. Факты -->
+    <section class="facts">
+      <div class="container facts__inner">
+        <div class="fact"><b>17</b><span>филиалов</span></div>
+        <div class="fact"><b>10–22</b><span>без выходных</span></div>
+        <div class="fact"><b>3000 ₸</b><span>стрижка от</span></div>
+        <div class="fact"><b>2+ года</b><span>стаж мастеров</span></div>
+      </div>
+    </section>
+
+    <!-- 3. Услуги: список строится из data/services.js -->
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section__title">Услуги и цены</h2>
+        <div class="prices-wrap">
+          <table class="prices">
+            <thead><tr id="price-head"></tr></thead>
+            <tbody id="service-list"></tbody>
+          </table>
+        </div>
+        <p class="prices__gift">В подарок при стрижке у топ- и старшего барбера: маска для лица, массаж головы, восковое удаление.</p>
+        <a href="#branches" class="btn">Записаться</a>
+      </div>
+    </section>
+
+    <!-- 4. Ритуал -->
+    <section class="section section--dark" id="ritual">
+      <div class="container">
+        <h2 class="section__title">Ритуал логова</h2>
+        <p class="section__lead">Стрижёшься у топ- или старшего барбера — маска, воск и массаж головы в подарок от стаи.</p>
+        <ol class="steps">
+          <li class="step">
+            <h3>Стрижка</h3>
+            <p>Мастер со стажем от 2 лет. Премиальная косметика.</p>
+          </li>
+          <li class="step">
+            <h3>Маска</h3>
+            <p>Маска для лица. В подарок у топ- и старшего барбера.</p>
+          </li>
+          <li class="step">
+            <h3>Воск</h3>
+            <p>Восковое удаление. В подарок у топ- и старшего барбера.</p>
+          </li>
+          <li class="step">
+            <h3>Массаж</h3>
+            <p>Массаж головы — чтобы выйти из логова другим человеком. В подарок у топ- и старшего барбера.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Филиалы: карточки строятся из data/branches.js -->
+    <section class="section" id="branches">
+      <div class="container">
+        <h2 class="section__title">Найди своё логово</h2>
+        <label class="search">
+          <span class="search__label">Поиск по улице</span>
+          <input class="search__input" id="branch-search" type="search" placeholder="Например, Сарыарка" autocomplete="off">
+        </label>
+        <ul class="branches" id="branch-list"></ul>
+        <p class="branches__empty" id="branch-empty" hidden>Такой улицы не нашли. Попробуй написать иначе.</p>
+      </div>
+    </section>
+
+    <!-- 6. Отзывы: только настоящие, со ссылкой на 2GIS -->
+    <section class="section section--dark" id="reviews">
+      <div class="container reviews">
+        <p class="reviews__score">4.9</p>
+        <div>
+          <h2 class="section__title">Нам доверяет город</h2>
+          <p class="section__lead">Рейтинг 4.9–5.0 и тысячи оценок на 2GIS по филиалам LOGOVO.</p>
+          <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://2gis.kz/astana/firm/70000001061804531">Читать отзывы в 2GIS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Вакансии -->
+    <section class="section" id="jobs">
+      <div class="container">
+        <h2 class="section__title">Ищем барберов в стаю</h2>
+        <ul class="jobs">
+          <li>Опыт от 2 лет</li>
+          <li>График 6/1</li>
+          <li>17 филиалов — выбери ближний к дому</li>
+        </ul>
+        <a class="btn" href="mailto:logovo.barbershop@mail.ru?subject=Вакансия барбера">Откликнуться</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo" src="img/logo-light.png" alt="LOGOVO" width="476" height="328">
+      <p>© 2026 LOGOVO, Астана</p>
+      <a href="mailto:logovo.barbershop@mail.ru">logovo.barbershop@mail.ru</a>
+    </div>
+  </footer>
+
+  <!-- Нижняя панель записи: видна только на телефоне -->
+  <div class="sticky-cta">
+    <a href="#branches" class="btn">Записаться</a>
+  </div>
+
+  <script src="data/branches.js"></script>
+  <script src="data/services.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
